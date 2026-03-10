@@ -1,0 +1,23 @@
+@page
+@model TaskManager.Pages.Tarefas.CreateModel
+@{ ViewData["Title"] = "Nova Tarefa"; }
+
+<h2>Nova Tarefa</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Tarefa.Titulo" class="form-label"></label>
+                <input asp-for="Tarefa.Titulo" class="form-control" />
+                <span asp-validation-for="Tarefa.Titulo" class="text-danger"></span>
+            </div>
+            <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

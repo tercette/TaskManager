@@ -1,0 +1,60 @@
+@page
+@model TaskManager.Pages.Tarefas.IndexModel
+@{ ViewData["Title"] = "Tarefas"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tarefas</h2>
+    <a asp-page="Create" class="btn btn-primary">Nova Tarefa</a>
+</div>
+
+@if (!Model.ListaTarefas.Any())
+{
+    <div class="alert alert-info">Nenhuma tarefa cadastrada.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Status</th>
+                <th>Criado em</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tarefa in Model.ListaTarefas)
+            {
+                <tr>
+                    <td>@tarefa.Titulo</td>
+                    <td>
+                        @if (tarefa.Status == StatusTarefa.Concluída)
+                        {
+                            <span class="badge bg-success">Concluída</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pendente</span>
+                        }
+                    </td>
+                    <td>@tarefa.CriadoEm.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-page="Edit" asp-route-id="@tarefa.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                        @if (tarefa.Status == StatusTarefa.Pendente)
+                        {
+                            <form method="post" asp-page-handler="Concluir" class="d-inline">
+                                <input type="hidden" name="id" value="@tarefa.Id" />
+                                <button type="submit" class="btn btn-sm btn-success">Concluir</button>
+                            </form>
+                        }
+                        <form method="post" asp-page-handler="Excluir" class="d-inline">
+                            <input type="hidden" name="id" value="@tarefa.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Excluir esta tarefa?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
